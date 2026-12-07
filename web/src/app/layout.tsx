@@ -14,7 +14,7 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: "SpectraTag 标记生成",
-  description: "在浏览器里生成比赛用的 SpectraTag 视觉标记，下载 PNG 或压缩包。种子不会上传。",
+  description: "在浏览器里生成 SpectraTag 视觉标记，下载 PNG 或压缩包。种子不会上传。",
 };
 
 export default function RootLayout({

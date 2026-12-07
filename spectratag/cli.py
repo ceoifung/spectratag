@@ -198,19 +198,19 @@ def build_parser() -> argparse.ArgumentParser:
         prog="spectratag",
         description=(
             "生成和解码 SpectraTag。黑框负责定位，Reed–Solomon 负责纠错，"
-            "种子决定比特怎么摆、颜色怎么读。不要把种子写进仓库或发给参赛队。"
+            "种子决定比特怎么摆、颜色怎么读。"
         ),
     )
     parser.add_argument("--version", action="version", version=f"spectratag {__version__}")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     generate = sub.add_parser("generate", help="画一张或一批标记")
-    generate.add_argument("--seed", required=True, help="私有种子")
+    generate.add_argument("--seed", required=True, help="种子")
     generate.add_argument("--id", type=int, help=f"单个任务号，{PAYLOAD_MIN}..{PAYLOAD_MAX}")
     generate.add_argument("--output", "-o", help="单个标记的输出路径")
     generate.add_argument("--ids", help="批量任务号，例如 1-16,20")
     generate.add_argument("--out-dir", help="批量输出目录")
-    generate.add_argument("--manifest", help="批量时写下文件名和任务号的对照表，这份表要保密")
+    generate.add_argument("--manifest", help="批量时写下文件名和任务号的对照表")
     generate.add_argument(
         "--opaque",
         action=argparse.BooleanOptionalAction,
@@ -226,7 +226,7 @@ def build_parser() -> argparse.ArgumentParser:
     sheet.add_argument("--ids", required=True)
     sheet.add_argument("--output", "-o", required=True)
     sheet.add_argument("--columns", type=int, default=3)
-    sheet.add_argument("--labels", action="store_true", help="在标记下面印上任务号，只给裁判页使用")
+    sheet.add_argument("--labels", action="store_true", help="在标记下面印上任务号")
     sheet.add_argument("--module-px", type=int, default=28)
     sheet.add_argument("--quiet", type=int, default=1)
     sheet.set_defaults(func=_cmd_sheet)

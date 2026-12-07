@@ -147,11 +147,10 @@ export function Generator() {
         </div>
         <div className="max-w-2xl">
           <h1 className="font-heading text-4xl leading-tight text-balance sm:text-5xl">
-            生成比赛标记，下载后直接打印
+            生成标记，下载后直接打印
           </h1>
           <p className="mt-3 text-base leading-7 text-muted-foreground">
-            填入种子和任务号，页面在这台浏览器里画出码。种子不会上传。机器人上安装同一个
-            Python 包，用同一把种子解码。
+            填入种子和任务号，页面在这台浏览器里画出码。种子不会上传。同一个 Python 包用同一把种子解码。
           </p>
         </div>
       </header>
@@ -187,7 +186,7 @@ export function Generator() {
               </Button>
             </div>
             <p className="text-xs leading-5 text-muted-foreground">
-              演示种子是 sample-secret。正式比赛请换成只有裁判知道的字符串。
+              演示种子是 sample-secret。换一把种子会得到另一套图案。
             </p>
           </div>
 
@@ -279,7 +278,6 @@ export function Generator() {
             />
             <span>
               在打印页上印出任务号。
-              <span className="block text-muted-foreground">这张图只留给裁判，不要贴到场上。</span>
             </span>
           </label>
 
@@ -306,7 +304,7 @@ export function Generator() {
               </div>
               <h2 className="font-heading text-2xl">预览会显示在这里</h2>
               <p className="max-w-md text-sm leading-6 text-muted-foreground">
-                先用演示种子 sample-secret 和任务号 42 看一张。确认形状之后，再换成比赛种子批量下载。
+                先用演示种子 sample-secret 和任务号 42 看一张，再改任务号或一次生成多张。
               </p>
             </div>
           ) : (
@@ -367,8 +365,7 @@ export function Generator() {
                 </div>
               ) : null}
               <p className="text-xs leading-5 text-muted-foreground">
-                压缩包里的文件名不含任务号，对照表在 manifest.csv。不要把这张表和印了任务号的打印页发出去。
-                单张下载的文件名带任务号，方便你自己归档。
+                压缩包里的文件名不含任务号，对照表在 manifest.csv。单张下载的文件名带任务号。
               </p>
             </>
           )}
