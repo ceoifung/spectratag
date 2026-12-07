@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spectratag"
+version = "1.0.0"
+description = "Keyed fiducial markers adapted from ArUco geometry and QR Reed–Solomon"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "opencv-contrib-python-headless>=4.8",
+]
+
+[project.scripts]
+spectratag = "spectratag.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["spectratag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
