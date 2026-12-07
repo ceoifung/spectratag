@@ -36,6 +36,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
+      administration: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -54,6 +55,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/out
+      - name: Enable GitHub Pages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh api "repos/${GITHUB_REPOSITORY}/pages" >/dev/null 2>&1; then
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow
+          fi
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
