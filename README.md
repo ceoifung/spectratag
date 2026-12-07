@@ -90,16 +90,16 @@ npm install
 npm run dev
 ```
 
-开发服务器在 `http://127.0.0.1:4731`。`npm run build` 会在 `web/out` 写出静态文件，可以放到 GitHub Pages。仓库推到 GitHub 之后，页面上的安装命令把 `<用户名>/<仓库名>` 换成你的地址即可。
+开发服务器在 `http://127.0.0.1:4731`。推到 `main` 后，GitHub Actions 会跑测试，并把静态页面发布到 GitHub Pages。
 
 `npm run check:codec` 会对照 Python 包，确认网页生成的网格和像素一致，并且 Python 解码器能读回任务号。
 
 ## 安装和命令
 
-需要 Python 3.10 以上。仓库在 GitHub 上之后：
+需要 Python 3.10 以上。
 
 ```bash
-pip install "spectratag @ git+https://github.com/<用户名>/<仓库名>.git"
+pip install "spectratag @ git+https://github.com/ceoifung/spectratag.git"
 ```
 
 已经克隆到本机时：

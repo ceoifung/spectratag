@@ -20,7 +20,7 @@ type Ready = {
   sheetUrl: string;
 };
 
-const INSTALL_GIT = 'pip install "spectratag @ git+https://github.com/<用户名>/<仓库名>.git"';
+const INSTALL_GIT = 'pip install "spectratag @ git+https://github.com/ceoifung/spectratag.git"';
 const INSTALL_LOCAL = "pip install .";
 
 function saveBlob(blob: Blob, filename: string) {
@@ -378,7 +378,7 @@ export function Generator() {
       <section className="rounded-2xl border border-border bg-card p-5">
         <h2 className="font-heading text-2xl">安装 Python 包</h2>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">
-          仓库推到 GitHub 之后，把命令里的地址换成你的仓库。装好的包能生成同样的码，也能从照片里解出任务号。网页画出的图，这个包解得开。
+          装好的包能生成同样的码，也能从照片里解出任务号。网页画出的图，这个包解得开。
         </p>
         <div className="mt-4 grid gap-3">
           <CommandRow
