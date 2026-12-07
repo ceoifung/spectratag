@@ -392,8 +392,11 @@ export function Generator() {
           />
         </div>
         <p className="mt-4 text-sm leading-6 text-muted-foreground">
-          本地预览这个页面：在 web 目录运行 <code className="text-foreground">npm install</code> 和{" "}
-          <code className="text-foreground">npm run dev</code>。
+          这个页面发布在{" "}
+          <a className="text-foreground underline" href="https://ceoifung.github.io/spectratag/">
+            ceoifung.github.io/spectratag
+          </a>
+          。
         </p>
       </section>
     </div>

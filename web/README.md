@@ -1,6 +1,8 @@
 # SpectraTag 网页
 
-在浏览器里生成 SpectraTag。种子留在本机，预览和下载的 PNG 与仓库里的 Python 包使用同一套像素。
+页面在 [https://ceoifung.github.io/spectratag/](https://ceoifung.github.io/spectratag/)。种子留在浏览器里，预览和下载的 PNG 与仓库里的 Python 包使用同一套像素。
+
+改这个页面时：
 
 ```bash
 npm install

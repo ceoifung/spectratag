@@ -55,7 +55,11 @@ RS(15, 6)         GF(16)，9 个校验半字节，最多纠正 4 个符号错误
 
 ## 网页
 
-`web/` 是一个静态页面。填写种子和任务号，就能预览、下载单张 PNG、打印页和压缩包。生成在浏览器里完成，种子不会上传。网页画出的图和 Python 包画出的是同一套像素。
+生成页面在 [https://ceoifung.github.io/spectratag/](https://ceoifung.github.io/spectratag/)。填写种子和任务号就能预览、下载单张 PNG、打印页和压缩包。生成在浏览器里完成，种子不会上传。网页画出的图和 Python 包画出的是同一套像素。
+
+推到 `main` 之后，GitHub Actions 会跑测试，并重新发布这个页面。
+
+改页面时在本机：
 
 ```bash
 cd web
@@ -63,9 +67,7 @@ npm install
 npm run dev
 ```
 
-开发服务器在 `http://127.0.0.1:4731`。推到 `main` 后，GitHub Actions 会跑测试，并把静态页面发布到 GitHub Pages。
-
-`npm run check:codec` 会对照 Python 包，确认网页生成的网格和像素一致，并且 Python 解码器能读回任务号。
+开发服务器在 `http://127.0.0.1:4731`。`npm run check:codec` 会对照 Python 包，确认网页生成的网格和像素一致，并且 Python 解码器能读回任务号。
 
 ## 安装和命令
 
