@@ -80,16 +80,38 @@ RS(15, 6)         GF(16)，9 个校验半字节，最多纠正 4 个符号错误
 
 现场打印用 `--opaque`，文件名里不含任务号。`--manifest` 生成的对照表和带 `--labels` 的裁判页不要发出去。`samples/` 里的图用的是演示种子 `sample-secret`。
 
+## 网页
+
+`web/` 是一个静态页面。打开之后填写种子和任务号，就能预览、下载单张 PNG、打印页和压缩包。生成在浏览器里完成，种子不会上传。网页画出的图和 Python 包画出的是同一套像素，这个包能解码网页下载的图。
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+开发服务器在 `http://127.0.0.1:4731`。`npm run build` 会在 `web/out` 写出静态文件，可以放到 GitHub Pages。仓库推到 GitHub 之后，页面上的安装命令把 `<用户名>/<仓库名>` 换成你的地址即可。
+
+`npm run check:codec` 会对照 Python 包，确认网页生成的网格和像素一致，并且 Python 解码器能读回任务号。
+
 ## 安装和命令
 
-需要 Python 3.10 以上。
+需要 Python 3.10 以上。仓库在 GitHub 上之后：
+
+```bash
+pip install "spectratag @ git+https://github.com/<用户名>/<仓库名>.git"
+```
+
+已经克隆到本机时：
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-python -m spectratag selftest
+pip install .
+spectratag selftest
 ```
+
+`pip install -r requirements.txt` 只装依赖，不注册 `spectratag` 命令。要命令和 `import spectratag`，用上面的 `pip install .`。
 
 生成一张：
 
