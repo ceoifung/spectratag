@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f0"><meta name="description" content="下载 SpectraTag 大小写字母码图、A4 打印页及 Windows 和 Ubuntu 适用的 Python Wheel。">
+<title>SpectraTag · 码图与 Python Wheel 下载</title>
+<link href="style.css" rel="stylesheet"><script src="app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M5 17H2V8h20v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+</svg>
+<header><div class="wrap head">
+<a class="brand" href="#markers"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 0h32v32H0zM5 5v22h22V5zM9 9h6v6H9zm8 0h6v14h-6zm-8 8h6v6H9z"/></svg>SpectraTag</a>
+<nav aria-label="主导航">
+<a href="#markers">码图下载</a><a href="#wheels">Python Wheel</a><a href="#help">使用帮助</a>
+</nav><a class="repo" href="https://github.com/ceoifung/spectratag">GitHub <svg><use href="#arrow"/></svg></a>
+</div></header>
+<main class="wrap">
+<section id="markers">
+<div class="intro"><div><h1>字母码图</h1><p>一个码对应一个英文字母，大小写分别识别。</p></div>
+<div class="segment" aria-label="码图配色"><button data-mode="mono"><i></i>黑白</button><button data-mode="color"><i></i>彩色</button></div></div>
+<div class="studio">
+<figure><div class="paper"><img id="preview" src="markers/mono-01-A.png" alt="大写 A 码图"></div>
+<figcaption><b id="caption">A</b><span id="payload">ID 01</span><span>768 × 768 px</span></figcaption></figure>
+<div class="controls">
+<div class="alphabet"><h2>大写字母</h2><div id="upper" class="keys"></div></div>
+<div class="alphabet"><h2>小写字母</h2><div id="lower" class="keys"></div></div>
+<div class="actions"><a class="primary" download id="single"><svg><use href="#down"/></svg><span>下载 A · PNG</span></a><a class="secondary" download id="pack">全部 52 张 · ZIP</a></div>
+</div></div>
+<div class="toolbar"><span>识别种子 <code>sample-secret</code> <button class="plain" data-copy="sample-secret" aria-label="复制种子"><svg><use href="#copy"/></svg></button></span>
+<div class="printTools"><select id="range" aria-label="打印范围"><option value="all">全部字母</option><option value="upper">仅大写</option><option value="lower">仅小写</option><option value="one">当前字母</option></select><button class="secondary" id="printButton"><svg><use href="#print"/></svg>A4 打印</button></div></div>
+</section>
+<section id="wheels" hidden>
+<div class="intro"><div><h1>Python Wheel 下载</h1><p>按目标设备的系统、架构和 Python 版本选择安装包。</p></div><label id="versions">发行版本<select id="release"></select></label></div>
+<div id="noWheels" class="notice" role="status">正在读取发行列表…</div>
+<div id="wheelContent" hidden>
+<div class="filters"><label>操作系统<select id="os"><option>Ubuntu / Linux</option><option>Windows</option></select></label><label>CPU 架构<select id="arch"></select></label><label>Python 版本<select id="python"></select></label></div>
+<div class="chosen" id="chosen"><div><h2 id="filename"></h2><p id="size"></p></div>
+<a id="wheel" class="primary"><svg><use href="#down"/></svg>下载 Wheel</a></div>
+<div id="cmd" class="command"><code></code><button class="plain"><svg><use href="#copy"/></svg>复制安装命令</button></div>
+<details id="verify"><summary>查看 SHA-256 校验值</summary><code></code></details>
+<h2 class="listTitle">全部安装包 <span id="count"></span></h2>
+<div class="scroll"><table><thead><tr><th>Python</th><th>Windows x64</th><th>Linux x64</th><th>Linux ARM64</th></tr></thead><tbody id="matrix"></tbody></table></div>
+</div>
+<p class="hint"><a href="#help">如何查看 Python 版本和架构？</a> · <a href="https://github.com/ceoifung/spectratag/releases">GitHub Releases ↗</a></p>
+</section>
+<section id="help" hidden>
+<h1>使用帮助</h1>
+<article>
+<h2>查看目标设备的环境</h2><p>在需要安装的电脑或机器人上执行以下命令。Linux 使用 python3，Windows 可改用 python。</p>
+<div class="command"><code>python3 -c "import sys,platform; print(platform.system(), platform.machine(), sys.version.split()[0])"</code><button class="plain"><svg><use href="#copy"/></svg>复制</button></div>
+<p>例如 Linux aarch64 3.10.12 对应 Linux ARM64 和 Python 3.10。AMD64 与 x86_64 均选择 x64。</p>
+<h2>安装与识别</h2>
+<p>在 <a href="#wheels">Python Wheel</a> 页面复制安装命令。请使用标准 CPython 和与设备匹配的安装包。旧版 Python 3.6 可使用 pip 21.3.1。安装后运行下面的示例，图片路径换成下载的 PNG 文件名。</p>
+<div class="command"><code>from spectratag_cpp import Decoder
+decoder = Decoder("sample-secret")
+for hit in decoder.decode_file("mono-01-A.png"):
+    print(hit.letter, hit.payload)</code><button class="plain"><svg><use href="#copy"/></svg>复制</button></div>
+<h2>打印字母码图</h2>
+<p>在「码图下载」选择黑白或彩色，再选择字母。打印范围可选当前字母、仅大写、仅小写或全部字母。选择 A4 纸张，缩放设为 100%，保留图案周围的白边。</p>
+</article>
+</section>
+</main>
+<footer class="wrap"><span>SpectraTag</span><a href="#help">查看使用说明 ↗</a></footer>
+<div id="status" role="status"></div><div id="printout"></div>
+</body></html>

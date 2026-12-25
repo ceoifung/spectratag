@@ -1,0 +1,250 @@
+{
+  "versions": [
+    {
+      "version": "1.3.0",
+      "date": "2026-12-25",
+      "wheels": [
+        {
+          "arch": "aarch64",
+          "python": "3.10",
+          "filename": "spectratag_cpp-1.3.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "size": 7544442,
+          "sha256": "356b2f6e631fb988e0d81b408120ce257aa78ffea8b8b42db69d55511bed8dea"
+        },
+        {
+          "arch": "x86_64",
+          "python": "3.10",
+          "filename": "spectratag_cpp-1.3.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "size": 6391808,
+          "sha256": "5764325a3de2ca1990fa5a5a91a563780467eb8e5e9b5351fa2c80f3895a01d0"
+        },
+        {
+          "arch": "win_amd64",
+          "python": "3.10",
+          "filename": "spectratag_cpp-1.3.0-cp310-cp310-win_amd64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp310-cp310-win_amd64.whl",
+          "size": 3262478,
+          "sha256": "7241a6e7151c63750c796584aec992a0ca4aaef4dcc5ef1deb12bac9066b4391"
+        },
+        {
+          "arch": "aarch64",
+          "python": "3.11",
+          "filename": "spectratag_cpp-1.3.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "size": 7545578,
+          "sha256": "0195d7f6f0a18ee84fd8943c2da14b75ac1daec647c472449c0400ddf30d4842"
+        },
+        {
+          "arch": "x86_64",
+          "python": "3.11",
+          "filename": "spectratag_cpp-1.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "size": 6392458,
+          "sha256": "5b3d689c3e0b03cc003597a3e831e5df199a008207642f99357cd942ca5ae18c"
+        },
+        {
+          "arch": "win_amd64",
+          "python": "3.11",
+          "filename": "spectratag_cpp-1.3.0-cp311-cp311-win_amd64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp311-cp311-win_amd64.whl",
+          "size": 3262970,
+          "sha256": "abb6775a7be5c92b5ab27a938e9a47757036821c6dec135475bca231996c9391"
+        },
+        {
+          "arch": "aarch64",
+          "python": "3.12",
+          "filename": "spectratag_cpp-1.3.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "size": 7547296,
+          "sha256": "5a011173a194215488c0a1192ff847107c3bf6b0d662ff3626b0ba17e3cfad1c"
+        },
+        {
+          "arch": "x86_64",
+          "python": "3.12",
+          "filename": "spectratag_cpp-1.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "size": 6394567,
+          "sha256": "5315888caba43e8f733c3803f310c9032f570a585fc0d6d02a7f2ee26d3d2acd"
+        },
+        {
+          "arch": "win_amd64",
+          "python": "3.12",
+          "filename": "spectratag_cpp-1.3.0-cp312-cp312-win_amd64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp312-cp312-win_amd64.whl",
+          "size": 3264486,
+          "sha256": "5bcd0598fefa9da29f8f3d29e9f47537f2597294e2e54acc622ba33404d5dd47"
+        },
+        {
+          "arch": "aarch64",
+          "python": "3.13",
+          "filename": "spectratag_cpp-1.3.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "size": 7547158,
+          "sha256": "aea2d74fceadf09a32f90f218586b8a9f5e2d857e38ab79ba633f57afa39b035"
+        },
+        {
+          "arch": "x86_64",
+          "python": "3.13",
+          "filename": "spectratag_cpp-1.3.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "size": 6394526,
+          "sha256": "1c7768ed2336f59b90dc78ede6057008762b65b2ea19f704ccdc93190697bc65"
+        },
+        {
+          "arch": "win_amd64",
+          "python": "3.13",
+          "filename": "spectratag_cpp-1.3.0-cp313-cp313-win_amd64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp313-cp313-win_amd64.whl",
+          "size": 3264465,
+          "sha256": "0d9d12a440e514fdbea3ee506d29096cab8fefdfafc49a7aef25d8bc5658977b"
+        },
+        {
+          "arch": "aarch64",
+          "python": "3.14",
+          "filename": "spectratag_cpp-1.3.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "size": 7547953,
+          "sha256": "2a01216a01feb5d67717cd42a0ad56b984b1e55b3eb6bde7f61843ef4bc7149f"
+        },
+        {
+          "arch": "x86_64",
+          "python": "3.14",
+          "filename": "spectratag_cpp-1.3.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "size": 6394450,
+          "sha256": "fdb4ac0a3b781b3c7233daa43f8719b2adc9364d4ecdfc63a313360850543e59"
+        },
+        {
+          "arch": "win_amd64",
+          "python": "3.14",
+          "filename": "spectratag_cpp-1.3.0-cp314-cp314-win_amd64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp314-cp314-win_amd64.whl",
+          "size": 3264542,
+          "sha256": "296172f50b2970ea1dd1ea9c53963b2bcbd7936636173ef4f7b5b018eeac8adf"
+        },
+        {
+          "arch": "aarch64",
+          "python": "3.15",
+          "filename": "spectratag_cpp-1.3.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "size": 7547961,
+          "sha256": "93ff18ba70daca0b7851d43c8d67ae90f2fec60e12873d14b9fa64b2d4f68b55"
+        },
+        {
+          "arch": "x86_64",
+          "python": "3.15",
+          "filename": "spectratag_cpp-1.3.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "size": 6394451,
+          "sha256": "254ecfdceb8062bcbd452d14aa6b80ae9695ac7fce9020874af2f4a33e50a3d3"
+        },
+        {
+          "arch": "win_amd64",
+          "python": "3.15",
+          "filename": "spectratag_cpp-1.3.0-cp315-cp315-win_amd64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp315-cp315-win_amd64.whl",
+          "size": 3264547,
+          "sha256": "9d1a16316fc1e23c2953447dd7c5364a786fc607165b3c398ef26ca3156ca334"
+        },
+        {
+          "arch": "aarch64",
+          "python": "3.6",
+          "filename": "spectratag_cpp-1.3.0-cp36-cp36m-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp36-cp36m-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "size": 7527522,
+          "sha256": "afe7ad3463325c263b56d42ab25abf8f7fe5f2b00879c496365293f69cbccd55"
+        },
+        {
+          "arch": "x86_64",
+          "python": "3.6",
+          "filename": "spectratag_cpp-1.3.0-cp36-cp36m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp36-cp36m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "size": 6371117,
+          "sha256": "9cbdfd30e1e4f2352d379cc7a8f63ae43e40bd37035a6b5a1318329a39c6aada"
+        },
+        {
+          "arch": "win_amd64",
+          "python": "3.6",
+          "filename": "spectratag_cpp-1.3.0-cp36-cp36m-win_amd64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp36-cp36m-win_amd64.whl",
+          "size": 3248797,
+          "sha256": "48f3a6dcb79cb5485c836bde0ff33c035cd7e0c18e0a17417097c8ad831250c3"
+        },
+        {
+          "arch": "aarch64",
+          "python": "3.7",
+          "filename": "spectratag_cpp-1.3.0-cp37-cp37m-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp37-cp37m-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "size": 7527188,
+          "sha256": "1a2d5905fa65cf791d4b0c94a436eb6e49d1ac8cf1d5ce12f557e7c7c71a3ef5"
+        },
+        {
+          "arch": "x86_64",
+          "python": "3.7",
+          "filename": "spectratag_cpp-1.3.0-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp37-cp37m-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "size": 6371149,
+          "sha256": "02d5ae96edd5e8decfdec7459c7a645964c80585065ecbb5652075dc3ee3ca3d"
+        },
+        {
+          "arch": "win_amd64",
+          "python": "3.7",
+          "filename": "spectratag_cpp-1.3.0-cp37-cp37m-win_amd64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp37-cp37m-win_amd64.whl",
+          "size": 3248852,
+          "sha256": "175c322851d72baacf396fc6d5c6f13860fbb7307838b6f6544b31d1110aa7e9"
+        },
+        {
+          "arch": "aarch64",
+          "python": "3.8",
+          "filename": "spectratag_cpp-1.3.0-cp38-cp38-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp38-cp38-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+          "size": 7523914,
+          "sha256": "77d1e5a6f0ea0fd71da487e4a3c3e8d6850f0aec65680e4f088c38ae848620ec"
+        },
+        {
+          "arch": "x86_64",
+          "python": "3.8",
+          "filename": "spectratag_cpp-1.3.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+          "size": 6368239,
+          "sha256": "dd56bce24ab1554b084cfe94d1227a67e16f7f90924de1c69fda99a5897b42a2"
+        },
+        {
+          "arch": "win_amd64",
+          "python": "3.8",
+          "filename": "spectratag_cpp-1.3.0-cp38-cp38-win_amd64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp38-cp38-win_amd64.whl",
+          "size": 3247987,
+          "sha256": "0b1e4a2a87e71e53094eeaee42ba10916510b0ac1964695bda2a704b7ad779f1"
+        },
+        {
+          "arch": "aarch64",
+          "python": "3.9",
+          "filename": "spectratag_cpp-1.3.0-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "size": 7544623,
+          "sha256": "0e8049f19db5aef8bf7812e5aed736af7bdeafec6e275d39f3c3c204d80f6a80"
+        },
+        {
+          "arch": "x86_64",
+          "python": "3.9",
+          "filename": "spectratag_cpp-1.3.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "size": 6391893,
+          "sha256": "7ec7257554c4468171721f09d807ec89b20e5615828a10e0c1c7d0bc98ae1790"
+        },
+        {
+          "arch": "win_amd64",
+          "python": "3.9",
+          "filename": "spectratag_cpp-1.3.0-cp39-cp39-win_amd64.whl",
+          "url": "https://github.com/ceoifung/spectratag/releases/download/v1.3.0/spectratag_cpp-1.3.0-cp39-cp39-win_amd64.whl",
+          "size": 3263836,
+          "sha256": "78f3505620244bcbe44a04ccb8110b98dc739c2d46d3a49a8f8e0cab6662e196"
+        }
+      ]
+    }
+  ]
+}
