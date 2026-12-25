@@ -50,19 +50,133 @@
 </section>
 <section id="help" hidden>
 <h1>使用帮助</h1>
+<div class="guide">
+<aside aria-label="使用帮助目录">
+<a href="#setup">环境与安装</a>
+<a href="#read-file">图片路径</a>
+<a href="#opencv">OpenCV 读图</a>
+<a href="#results">识别结果</a>
+<a href="#once">单次调用</a>
+<a href="#camera">摄像头识别</a>
+<a href="#print-help">A4 打印</a>
+</aside>
 <article>
-<h2>查看目标设备的环境</h2><p>在需要安装的电脑或机器人上执行以下命令。Linux 使用 python3，Windows 可改用 python。</p>
+<h2 id="setup">环境与安装</h2>
+<p>在目标设备上查看系统、架构和 Python 版本。Windows 请把命令里的 <code>python3</code> 换成 <code>python</code>。</p>
 <div class="command"><code>python3 -c "import sys,platform; print(platform.system(), platform.machine(), sys.version.split()[0])"</code><button class="plain"><svg><use href="#copy"/></svg>复制</button></div>
-<p>例如 Linux aarch64 3.10.12 对应 Linux ARM64 和 Python 3.10。AMD64 与 x86_64 均选择 x64。</p>
-<h2>安装与识别</h2>
-<p>在 <a href="#wheels">Python Wheel</a> 页面复制安装命令。请使用标准 CPython 和与设备匹配的安装包。旧版 Python 3.6 可使用 pip 21.3.1。安装后运行下面的示例，图片路径换成下载的 PNG 文件名。</p>
-<div class="command"><code>from spectratag_cpp import Decoder
+<p>在 <a href="#wheels">Python Wheel</a> 页面选择对应版本，复制并执行安装命令。例如 Linux aarch64 3.10.12 对应 Linux ARM64 和 Python 3.10。AMD64 与 x86_64 均选择 x64。Python 3.6 可使用 pip 21.3.1。</p>
+<h2 id="read-file">直接传入图片路径</h2>
+<p>下载 <a href="markers/mono-01-A.png" download="mono-01-A.png">黑白 A 码图 ↓</a>，在图片所在目录运行下面的脚本。这个示例会输出 <code>A 1</code>。</p>
+<div class="command example">
+  <div class="example-bar">
+    <strong>read_file.py</strong>
+    <button class="plain" aria-label="复制 read_file.py"><svg><use href="#copy"/></svg>复制</button>
+    <a download="read_file.py" aria-label="下载 read_file.py"><svg><use href="#down"/></svg>下载 .py</a>
+  </div>
+  <pre><code>from spectratag_cpp import Decoder
+
 decoder = Decoder("sample-secret")
-for hit in decoder.decode_file("mono-01-A.png"):
-    print(hit.letter, hit.payload)</code><button class="plain"><svg><use href="#copy"/></svg>复制</button></div>
-<h2>打印字母码图</h2>
-<p>在「码图下载」选择黑白或彩色，再选择字母。打印范围可选当前字母、仅大写、仅小写或全部字母。选择 A4 纸张，缩放设为 100%，保留图案周围的白边。</p>
+hits = decoder.decode_file("mono-01-A.png")
+if not hits:
+    print("未识别到码")
+for hit in hits:
+    print(hit.letter, hit.payload)</code></pre>
+</div>
+<h2 id="opencv">用 OpenCV 读取图片并解码</h2>
+<p>已安装 <code>cv2</code> 可以跳过下面的安装命令。请在安装 SpectraTag 的同一个 Python 环境中运行。</p>
+<div class="command"><code>python3 -m pip install opencv-python</code><button class="plain"><svg><use href="#copy"/></svg>复制</button></div>
+<p>将 <a href="markers/mono-01-A.png" download="mono-01-A.png">示例图片 ↓</a> 和脚本放在同一目录，进入该目录运行 <code>python3 opencv_image.py</code>。<code>cv2.imread()</code> 返回的 BGR 图像可直接传给 <code>decoder.decode_image()</code>，也支持 NumPy 的 <code>uint8</code> 灰度和 BGRA 图像。</p>
+<div class="command example">
+  <div class="example-bar">
+    <strong>opencv_image.py</strong>
+    <button class="plain" aria-label="复制 opencv_image.py"><svg><use href="#copy"/></svg>复制</button>
+    <a download="opencv_image.py" aria-label="下载 opencv_image.py"><svg><use href="#down"/></svg>下载 .py</a>
+  </div>
+  <pre><code>import cv2
+from spectratag_cpp import Decoder, draw_detections
+
+image = cv2.imread("mono-01-A.png", cv2.IMREAD_COLOR)
+if image is None:
+    raise SystemExit("读取图片失败，请检查文件路径")
+
+decoder = Decoder("sample-secret")
+hits = decoder.decode_image(image)
+if not hits:
+    print("未识别到码")
+for hit in hits:
+    x, y = hit.corners.mean(axis=0)
+    print(f"字母 {hit.letter}，编号 {hit.payload}，中心约 ({x:.1f}, {y:.1f})")
+
+result = draw_detections(image, hits)
+if not cv2.imwrite("result.png", result):
+    raise SystemExit("保存图片失败，请检查写入权限")</code></pre>
+</div>
+<p>终端会显示字母、编号和估算的中心坐标。打开当前目录的 <code>result.png</code> 可以看到识别框和编号。</p>
+<h2 id="results">读取识别结果</h2>
+<p>每个码对应列表中的一项。未识别到码时返回空列表 <code>[]</code>。</p>
+<dl class="fields">
+<dt><code>hit.letter</code></dt><dd>单个字母，区分大小写。非字母编号返回 <code>None</code>。</dd>
+<dt><code>hit.payload</code></dt><dd>数字编号。例如 A 是 1，a 是 27。</dd>
+<dt><code>hit.corners</code></dt><dd>四个角的像素坐标，数组形状为 <code>(4, 2)</code>。坐标原点在图片左上角。示例取四角均值估算中心。</dd>
+<dt><code>hit.to_dict()</code></dt><dd>将单个结果转为字典。</dd>
+</dl>
+<h2 id="once">单次调用并获取字典</h2>
+<p>只处理一张图时，也可以直接调用 <code>decode_image(image, seed)</code>。</p>
+<div class="command example">
+  <div class="example-bar">
+    <strong>decode_once.py</strong>
+    <button class="plain" aria-label="复制 decode_once.py"><svg><use href="#copy"/></svg>复制</button>
+    <a download="decode_once.py" aria-label="下载 decode_once.py"><svg><use href="#down"/></svg>下载 .py</a>
+  </div>
+  <pre><code>import cv2
+from spectratag_cpp import decode_image
+
+image = cv2.imread("mono-01-A.png")
+if image is None:
+    raise SystemExit("读取图片失败，请检查文件路径")
+
+hits = decode_image(image, "sample-secret")
+print([hit.to_dict() for hit in hits])</code></pre>
+</div>
+<h2 id="camera">实时识别摄像头画面</h2>
+<p>在有桌面环境的电脑上运行。默认打开摄像头 0，连续识别时复用同一个 <code>Decoder</code>。画面会显示识别框、字母和中心位置。按 Q 或 Esc 退出。</p>
+<div class="command example">
+  <div class="example-bar">
+    <strong>camera.py</strong>
+    <button class="plain" aria-label="复制 camera.py"><svg><use href="#copy"/></svg>复制</button>
+    <a download="camera.py" aria-label="下载 camera.py"><svg><use href="#down"/></svg>下载 .py</a>
+  </div>
+  <pre><code>import cv2
+from spectratag_cpp import Decoder, draw_detections
+
+decoder = Decoder("sample-secret")
+cap = cv2.VideoCapture(0)
+try:
+    if not cap.isOpened():
+        raise SystemExit("无法打开摄像头")
+    while True:
+        ok, frame = cap.read()
+        if not ok:
+            break
+        hits = decoder.decode_image(frame)
+        result = draw_detections(frame, hits)
+        for hit in hits:
+            x, y = map(int, hit.corners.mean(axis=0))
+            label = hit.letter or str(hit.payload)
+            cv2.circle(result, (x, y), 4, (0, 0, 255), -1)
+            cv2.putText(result, f"{label} ({x}, {y})", (x + 8, y),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+        cv2.imshow("SpectraTag", result)
+        if cv2.waitKey(1) &amp; 0xFF in (ord("q"), ord("Q"), 27):
+            break
+finally:
+    cap.release()
+    cv2.destroyAllWindows()</code></pre>
+</div>
+<h2 id="print-help">打印字母码图</h2>
+<p>在 <a href="#markers">码图下载</a> 选择黑白或彩色，再选择字母。打印范围可选当前字母、仅大写、仅小写或全部字母。选择 A4 纸张，缩放设为 100%，保留图案周围的白边。</p>
 </article>
+</div>
 </section>
 </main>
 <footer class="wrap"><span>SpectraTag</span><a href="#help">查看使用说明 ↗</a></footer>
